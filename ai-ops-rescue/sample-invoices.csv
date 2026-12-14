@@ -1,0 +1,7 @@
+invoice_number,customer,invoice_date,due_date,amount,status,last_reminder_date
+INV-1001,Northwind HVAC,2026-11-01,2026-11-15,1850,open,2026-11-20
+INV-1002,Harbour Dental,2026-11-18,2026-12-01,420,open,
+INV-1003,Maple Roofing,2026-10-10,2026-10-25,3200,open,2026-11-01
+INV-1004,Lakeside Plumbing,2026-12-01,2026-12-20,760,open,
+INV-1005,Evergreen Landscaping,2026-10-02,2026-10-16,980,paid,2026-10-18
+INV-1006,Redwood Electric,2026-11-25,2026-12-05,1275,open,2026-12-08
