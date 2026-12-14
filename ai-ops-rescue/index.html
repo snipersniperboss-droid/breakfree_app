@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A private, browser-only lead follow-up checker. Find slow replies, untouched quotes and stale open leads without uploading customer data.">
+<title>LeadLeak Check — OpsPatch</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#263650;--muted:#9aabc2;--text:#edf4ff;--mint:#76e0bd;--blue:#8bb8ff;--amber:#ffca78}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#18314a 0,transparent 36%),var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--mint)}.wrap{max-width:1120px;margin:auto;padding:28px 22px 64px}.nav{display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{font-weight:800;letter-spacing:.12em;font-size:13px}.brand span{color:var(--mint)}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:12px}
+.hero{padding:64px 0 36px;max-width:790px}.eyebrow{color:var(--mint);text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:700}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.02;letter-spacing:-.045em;margin:15px 0}.hero p{font-size:19px;color:#c1cee0;max-width:690px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.panel{background:linear-gradient(150deg,#15233a,#101a2b);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 45px #0002}.panel h2{font-size:21px;margin:0 0 8px}.muted{color:var(--muted)}.upload{border:1px dashed #54718e;border-radius:15px;padding:22px;margin:18px 0;background:#0b1627}.upload input{max-width:100%;margin-top:12px}.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--mint);color:#082019;border:0;border-radius:12px;padding:12px 17px;font-weight:800;text-decoration:none;cursor:pointer}.btn.secondary{background:#20344d;color:var(--text);border:1px solid #38516e}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.metric{background:#0b1627;border:1px solid var(--line);border-radius:14px;padding:16px}.metric strong{display:block;font-size:30px;line-height:1.2}.metric span{color:var(--muted);font-size:12px}.mint{color:var(--mint)}.amber{color:var(--amber)}.blue{color:var(--blue)}.hidden{display:none!important}.table-wrap{overflow:auto;margin-top:16px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}.notice{font-size:13px;color:var(--muted);border-left:3px solid var(--mint);padding:9px 13px;margin-top:17px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.step{border:1px solid var(--line);border-radius:15px;padding:16px}.step b{color:var(--mint);font-size:12px;letter-spacing:.12em}.step h3{margin:7px 0}.footer{margin-top:44px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:13px}.error{color:#ff9c9c;margin-top:12px}.small{font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding-top:42px}.steps{grid-template-columns:1fr}.wrap{padding:20px 15px 50px}.panel{padding:18px}}
+</style>
+</head>
+<body><main class="wrap">
+<nav class="nav"><div class="brand">OPSPATCH <span> / FIELD TOOLS</span></div><div class="pill">FREE CHECK · NO ACCOUNT</div></nav>
+<header class="hero"><div class="eyebrow">Find the follow-up gaps</div><h1>How many leads are slipping through the cracks?</h1><p>Drop in a CSV export and get a quick operational check: slow first replies, open leads going quiet, quotes with no follow-up, and the value sitting in your open pipeline.</p></header>
+<section class="grid">
+<div class="panel"><h2>Run your LeadLeak Check</h2><p class="muted">Choose a CSV exported from your CRM or spreadsheet. The file is processed locally in this browser and is not uploaded to OpsPatch.</p>
+<div class="upload"><b>Choose your lead export</b><br><span class="muted small">CSV only · Use the sample file to see the expected format</span><br><input id="file" type="file" accept=".csv,text/csv"><div class="actions"><button class="btn" id="run">Analyse CSV</button><a class="btn secondary" href="sample-leads.csv" download>Download sample CSV</a></div><div id="error" class="error" role="alert"></div></div>
+<p class="small muted">Recommended columns: <code>created_at</code>, <code>first_response_at</code>, <code>status</code>, <code>quote_sent_at</code>, <code>last_follow_up_at</code>, <code>value</code>. Missing optional columns are handled; date and status fields improve the results.</p>
+<div class="notice">Privacy by design: no upload endpoint, no analytics scripts, no cookies and no customer records leave this device.</div></div>
+<aside class="panel"><h2>What it checks</h2><p class="muted">A fast triage, not a claim about money you've lost.</p>
+<div class="metrics"><div class="metric"><strong class="mint">01</strong><span>First-response delay</span></div><div class="metric"><strong class="amber">02</strong><span>Quiet open leads</span></div><div class="metric"><strong class="blue">03</strong><span>Quotes without follow-up</span></div><div class="metric"><strong>04</strong><span>Open pipeline value</span></div></div>
+<p class="notice">Thresholds are visible and adjustable. The tool flags records for human review; it does not send messages or change your CRM.</p></aside>
+</section>
+<section id="results" class="panel hidden" style="margin-top:18px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><div class="eyebrow">Your local report</div><h2 id="reportTitle">Lead follow-up summary</h2><p id="reportSub" class="muted"></p></div><button id="download" class="btn secondary">Download summary</button></div>
+<div class="metrics">
+<div class="metric"><strong id="total">0</strong><span>Records analysed</span></div>
+<div class="metric"><strong id="slow" class="amber">0</strong><span>First reply over <span id="thresholdLabel">60</span> minutes</span></div>
+<div class="metric"><strong id="stale" class="amber">0</strong><span>Open leads quiet for 3+ days</span></div>
+<div class="metric"><strong id="quotes" class="blue">0</strong><span>Quotes with no later follow-up</span></div>
+<div class="metric"><strong id="pipeline" class="mint">—</strong><span>Value in open leads (if provided)</span></div>
+<div class="metric"><strong id="missing">0</strong><span>Rows missing usable dates/status</span></div>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Flag</th><th>Lead / row</th><th>Status</th><th>Next check</th></tr></thead><tbody id="flags"></tbody></table></div>
+<div class="notice">Review flagged rows against your actual CRM. “Quiet” means no follow-up date or a follow-up date older than three days. It is not proof a customer was lost.</div></section>
+<section style="margin-top:30px"><div class="eyebrow">If the report finds a real problem</div><h2 style="font-size:28px;letter-spacing:-.03em">Turn the flags into a working process.</h2><div class="steps">
+<div class="step"><b>01 / MAP</b><h3>Find the break</h3><p class="muted">We review the handoffs, statuses, spreadsheets and integrations behind the issue.</p></div>
+<div class="step"><b>02 / FIX</b><h3>Repair one workflow</h3><p class="muted">A clearly scoped change, tested with sample data before it touches live customer records.</p></div>
+<div class="step"><b>03 / HAND OVER</b><h3>Make it maintainable</h3><p class="muted">Get the updated workflow, test evidence, operating notes and known limitations.</p></div>
+</div><p class="muted">OpsPatch takes on scoped workflow diagnostics, spreadsheet/data cleanup, integration troubleshooting and automation QA. Work is quoted after the problem and access requirements are understood. No guaranteed revenue claims.</p>
+<a class="btn" id="contact" href="mailto:snipersniperboss@gmail.com?subject=OpsPatch%20workflow%20review&body=Please%20describe%20the%20workflow%20problem%20without%20including%20passwords%2C%20API%20keys%2C%20or%20personal%20customer%20data.">Request a workflow review</a>
+<p class="small muted">Please don't email passwords, API keys, payment details or unredacted customer exports.</p></section>
+<footer class="footer">OpsPatch · Independent workflow diagnostics and repair · LeadLeak Check runs entirely in your browser. This tool provides operational indicators, not legal, financial or compliance advice.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let lastSummary='';
+function parseCSV(s){const rows=[];let row=[],v='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'&&s[i+1]==='"'){v+='"';i++}else if(c==='"')q=false;else v+=c}else if(c==='"')q=true;else if(c===','){row.push(v);v=''}else if(c==='\n'){row.push(v.replace(/\r$/,''));rows.push(row);row=[];v=''}else v+=c}if(v.length||row.length){row.push(v.replace(/\r$/,''));rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()!==''))}
+function norm(x){return String(x||'').trim().toLowerCase().replace(/[\s-]+/g,'_')}
+function dateVal(v){if(!v)return null;const d=new Date(v);return Number.isNaN(d.getTime())?null:d}
+function money(v){if(v===undefined||v===null||String(v).trim()==='')return null;const n=Number(String(v).replace(/[$,\s]/g,''));return Number.isFinite(n)?n:null}
+function analyse(rows){if(rows.length<2)throw Error('The CSV needs a header row and at least one data row.');const headers=rows[0].map(norm);const ix=Object.fromEntries(headers.map((h,i)=>[h,i]));const get=(r,k)=>ix[k]===undefined?'':r[ix[k]]||'';const now=new Date();let slow=0,stale=0,quotes=0,missing=0,pipeline=0,hasValue=false;const flags=[];const total=rows.length-1;
+for(let i=1;i<rows.length;i++){const r=rows[i];const created=dateVal(get(r,'created_at'));const replied=dateVal(get(r,'first_response_at'));const quote=dateVal(get(r,'quote_sent_at'));const follow=dateVal(get(r,'last_follow_up_at'));const status=String(get(r,'status')||'unknown').trim();const s=status.toLowerCase();const open=!/(won|lost|closed|cancelled|canceled|complete|completed)/.test(s);const amount=money(get(r,'value'));const name=get(r,'lead_name')||get(r,'company')||get(r,'name')||('Row '+(i+1));let rowFlags=[];
+if(!created&&!replied)missing++;
+if(replied&&created){const mins=(replied-created)/60000;if(mins>60){slow++;rowFlags.push('First reply '+Math.round(mins)+' min after creation')}}
+if(open){if(amount!==null){pipeline+=amount;hasValue=true}const last=follow||replied||created;if(last&&(now-last)>3*86400000){stale++;rowFlags.push('Open lead quiet for 3+ days')}else if(!last){rowFlags.push('Open lead has no usable activity date')}}
+if(quote&&(!follow||follow<quote)){quotes++;rowFlags.push('Quote has no later follow-up date')}
+if(rowFlags.length)flags.push({name,status,flag:rowFlags.join('; '),row:i+1});
+}
+return {total,slow,stale,quotes,missing,pipeline,hasValue,flags,filename:$('file').files[0]?.name||'lead-export.csv'};}
+$('run').addEventListener('click',()=>{const f=$('file').files[0];$('error').textContent='';if(!f){$('error').textContent='Choose a CSV file first.';return}const reader=new FileReader();reader.onload=()=>{try{const result=analyse(parseCSV(String(reader.result||'')));render(result)}catch(e){$('error').textContent=e.message||'Could not analyse this CSV.'}};reader.onerror=()=>$('error').textContent='The file could not be read.';reader.readAsText(f)});
+function render(r){$('results').classList.remove('hidden');$('reportSub').textContent='Source: '+r.filename+' · Generated locally '+new Date().toLocaleString();$('total').textContent=r.total;$('slow').textContent=r.slow;$('stale').textContent=r.stale;$('quotes').textContent=r.quotes;$('missing').textContent=r.missing;$('pipeline').textContent=r.hasValue?r.pipeline.toLocaleString(undefined,{maximumFractionDigits:2}):'Not supplied';const body=$('flags');body.innerHTML='';for(const f of r.flags.slice(0,100)){const tr=document.createElement('tr');for(const val of [f.flag,f.name,f.status,'Review row '+f.row]){const td=document.createElement('td');td.textContent=val;tr.appendChild(td)}body.appendChild(tr)}if(!r.flags.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=4;td.textContent='No rows met the current flag rules.';tr.appendChild(td);body.appendChild(tr)}lastSummary=['LeadLeak Check summary','Source: '+r.filename,'Records: '+r.total,'First replies over 60 min: '+r.slow,'Open leads quiet 3+ days: '+r.stale,'Quotes with no later follow-up: '+r.quotes,'Rows missing usable dates/status: '+r.missing,'Open lead value (provided values only): '+(r.hasValue?r.pipeline:'Not supplied'),'','Flagged records:',...r.flags.map(f=>'Row '+f.row+' | '+f.name+' | '+f.status+' | '+f.flag)].join('\n');$('results').scrollIntoView({behavior:'smooth',block:'start'})}
+$('download').addEventListener('click',()=>{if(!lastSummary)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lastSummary],{type:'text/plain'}));a.download='leadleak-summary.txt';a.click();URL.revokeObjectURL(a.href)});
+</script></body></html>
