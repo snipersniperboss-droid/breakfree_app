@@ -40,7 +40,7 @@ a{color:var(--mint)}.wrap{max-width:1120px;margin:auto;padding:28px 22px 64px}.n
 <div class="step"><b>02 / FIX</b><h3>Repair one workflow</h3><p class="muted">A clearly scoped change, tested with sample data before it touches live customer records.</p></div>
 <div class="step"><b>03 / HAND OVER</b><h3>Make it maintainable</h3><p class="muted">Get the updated workflow, test evidence, operating notes and known limitations.</p></div>
 </div><p class="muted">OpsPatch takes on scoped workflow diagnostics, spreadsheet/data cleanup, integration troubleshooting and automation QA. Work is quoted after the problem and access requirements are understood. No guaranteed revenue claims.</p>
-<a class="btn" id="contact" href="mailto:snipersniperboss@gmail.com?subject=OpsPatch%20workflow%20review&body=Please%20describe%20the%20workflow%20problem%20without%20including%20passwords%2C%20API%20keys%2C%20or%20personal%20customer%20data.">Request a workflow review</a>
+<p class="notice" id="contact-note">The enquiry email has not been configured yet, so this page does not guess or publish a contact address. Do not send customer records, passwords or API keys through an unverified channel.</p>
 <p class="small muted">Please don't email passwords, API keys, payment details or unredacted customer exports.</p></section>
 <footer class="footer">OpsPatch · Independent workflow diagnostics and repair · LeadLeak Check runs entirely in your browser. This tool provides operational indicators, not legal, financial or compliance advice.</footer>
 </main>
@@ -55,7 +55,7 @@ function analyse(rows){if(rows.length<2)throw Error('The CSV needs a header row 
 for(let i=1;i<rows.length;i++){const r=rows[i];const created=dateVal(get(r,'created_at'));const replied=dateVal(get(r,'first_response_at'));const quote=dateVal(get(r,'quote_sent_at'));const follow=dateVal(get(r,'last_follow_up_at'));const status=String(get(r,'status')||'unknown').trim();const s=status.toLowerCase();const open=!/(won|lost|closed|cancelled|canceled|complete|completed)/.test(s);const amount=money(get(r,'value'));const name=get(r,'lead_name')||get(r,'company')||get(r,'name')||('Row '+(i+1));let rowFlags=[];
 if(!created||!replied||!get(r,'status'))missing++;
 if(replied&&created){const mins=(replied-created)/60000;if(mins>replyMins){slow++;rowFlags.push('First reply '+Math.round(mins)+' min after creation')}}
-if(open){if(amount!==null){pipeline+=amount;hasValue=true}const last=follow||replied||created;if(last&&(now-last)>staleDays*86400000){stale++;rowFlags.push('Open lead quiet for '+staleDays+'+ days')}else if(!last){rowFlags.push('Open lead has no usable activity date')}}
+if(open){if(amount!==null){pipeline+=amount;hasValue=true}const activity=[created,replied,follow].filter(Boolean).sort((a,b)=>b-a)[0];if(activity&&(now-activity)>staleDays*86400000){stale++;rowFlags.push('Open lead quiet for '+staleDays+'+ days')}else if(!last){rowFlags.push('Open lead has no usable activity date')}}
 if(quote&&(!follow||follow<quote)){quotes++;rowFlags.push('Quote has no later follow-up date')}
 if(rowFlags.length)flags.push({name,status,flag:rowFlags.join('; '),row:i+1});
 }
