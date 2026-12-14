@@ -1,0 +1,6 @@
+lead_name,company,created_at,first_response_at,status,quote_sent_at,last_follow_up_at,value
+Jordan Lee,Northwind HVAC,2026-12-01T09:00:00,2026-12-01T11:30:00,open,2026-12-02T10:00:00,,1800
+Taylor Smith,Harbour Dental,2026-12-04T10:00:00,2026-12-04T10:12:00,open,,,450
+Morgan Chen,Maple Roofing,2026-11-25T08:00:00,2026-11-25T08:20:00,quoted,2026-11-26T12:00:00,2026-11-26T13:00:00,3200
+Avery Patel,Lakeside Plumbing,2026-12-08T14:00:00,,open,,,900
+Casey Brown,Evergreen Landscaping,2026-11-28T09:00:00,2026-11-28T09:15:00,won,2026-11-29T10:00:00,2026-12-01T12:00:00,1200
